@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nkateko Baloyi — Web Applications Developer &amp; Business Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+
+:root{
+  --ink:        #0F1115;
+  --ink-raised: #171A20;
+  --ink-line:   #262B33;
+  --paper:      #EDEAE3;
+  --muted:      #9198A6;
+  --signal:     #E8A64C;
+  --signal-dim: rgba(232,166,76,0.12);
+  --wire:       #5FC7B8;
+  --wire-dim:   rgba(95,199,184,0.12);
+  --font-display:'Fraunces', Georgia, serif;
+  --font-sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+
+body{
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--font-sans);
+  line-height:1.65;
+  overflow-x:hidden;
+  display:flex;
+  min-height:100vh;
+}
+
+::selection{ background:var(--signal); color:var(--ink); }
+a{ color:inherit; }
+
+:focus-visible{
+  outline:2px solid var(--signal);
+  outline-offset:3px;
+  border-radius:3px;
+}
+
+aside.sidebar{
+  width:300px;
+  min-width:300px;
+  height:100vh;
+  position:sticky;
+  top:0;
+  align-self:flex-start;
+  background:var(--ink-raised);
+  border-right:1px solid var(--ink-line);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:2.6rem 2rem 2.2rem;
+  z-index:10;
+}
+
+.status-line{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:.02em;
+  color:var(--signal);
+  background:var(--signal-dim);
+  border:1px solid rgba(232,166,76,0.3);
+  padding:.35rem .75rem;
+  border-radius:20px;
+  width:fit-content;
+  margin-bottom:2rem;
+}
+
+.status-dot{ width:7px; height:7px; border-radius:50%; background:var(--signal); flex-shrink:0; }
+
+.sidebar h1{
+  font-family:var(--font-display);
+  font-size:2rem;
+  font-weight:600;
+  letter-spacing:-0.01em;
+  line-height:1.2;
+  color:var(--paper);
+}
+
+.sidebar .subtitle{
+  font-size:.95rem;
+  color:var(--muted);
+  margin:.6rem 0 2.4rem;
+  font-weight:500;
+}
+
+.sidebar-nav{ list-style:none; display:flex; flex-direction:column; gap:.2rem; font-size:.92rem; }
+
+.sidebar-nav a{
+  display:flex;
+  align-items:center;
+  gap:.7rem;
+  text-decoration:none;
+  color:var(--muted);
+  padding:.65rem .7rem;
+  border-radius:6px;
+  font-weight:500;
+  transition:color .15s ease, background-color .15s ease;
+}
+
+.sidebar-nav a i{ width:16px; text-align:center; color:var(--muted); transition:color .15s ease; }
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active{ color:var(--paper); background:rgba(255,255,255,0.04); }
+
+.sidebar-nav a:hover i,
+.sidebar-nav a.active i{ color:var(--signal); }
+
+.sidebar-footer{ display:flex; flex-direction:column; gap:1rem; }
+
+.social-row{ display:flex; gap:.5rem; padding-top:1.2rem; border-top:1px solid var(--ink-line); }
+
+.social-btn{
+  flex:1;
+  text-align:center;
+  padding:.6rem 0;
+  font-size:1rem;
+  text-decoration:none;
+  color:var(--muted);
+  background:var(--ink);
+  border:1px solid var(--ink-line);
+  border-radius:6px;
+  transition:all .18s ease;
+}
+
+.social-btn:hover{ color:var(--signal); border-color:var(--signal); transform:translateY(-2px); }
+
+main{ flex:1; position:relative; z-index:1; min-width:0; }
+
+section{ padding:5.5rem 4rem; border-bottom:1px solid var(--ink-line); }
+section:last-of-type{ border-bottom:none; }
+
+.eyebrow{
+  font-size:.8rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--signal);
+  margin-bottom:.7rem;
+}
+
+h2.title{
+  font-family:var(--font-display);
+  font-size:2.4rem;
+  font-weight:600;
+  color:var(--paper);
+  letter-spacing:-0.01em;
+  margin-bottom:2.6rem;
+}
+
+.about-grid{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:3rem;
+  align-items:center;
+  background:var(--ink-raised);
+  border:1px solid var(--ink-line);
+  border-radius:16px;
+  padding:2.6rem;
+}
+
+.profile-img{
+  width:100%;
+  height:370px;
+  border-radius:12px;
+  object-fit:cover;
+  border:2px solid var(--signal);
+  box-shadow:0 0 30px rgba(232,166,76,0.18);
+  transition:transform .3s ease;
+}
+
+.profile-img:hover{ transform:scale(1.02); }
+
+.about-bio p{ color:var(--muted); font-size:1.06rem; margin-bottom:1.2rem; line-height:1.75; }
+.about-bio p:last-child{ margin-bottom:0; }
+.about-bio strong{ color:var(--paper); font-weight:600; }
+
+.timeline{ display:flex; flex-direction:column; gap:1.4rem; }
+
+.timeline-card{
+  background:var(--ink-raised);
+  border:1px solid var(--ink-line);
+  border-radius:12px;
+  padding:1.8rem 2rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  flex-wrap:wrap;
+  gap:1rem;
+  transition:border-color .2s ease, transform .2s ease;
+}
+
+.timeline-card:hover{ border-color:var(--signal); transform:translateX(6px); }
+
+.timeline-info h3{ font-family:var(--font-display); font-size:1.3rem; font-weight:600; color:var(--paper); margin-bottom:.35rem; }
+.timeline-info .org{ color:var(--wire); font-size:.92rem; font-weight:600; margin-bottom:.6rem; }
+.timeline-info p{ color:var(--muted); font-size:.95rem; max-width:56ch; }
+
+.timeline-date{
+  display:inline-flex; align-items:center; gap:.5rem;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--ink-line);
+  padding:.4rem .9rem;
+  border-radius:20px;
+  font-size:.85rem;
+  color:var(--muted);
+  font-weight:500;
+  white-space:nowrap;
+}
+
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+  gap:1.4rem;
+}
+
+.project-card{
+  background:var(--ink-raised);
+  border:1px solid var(--ink-line);
+  border-radius:14px;
+  padding:1.7rem;
+  display:flex;
+  flex-direction:column;
+  transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.project-card:hover{
+  border-color:var(--wire);
+  transform:translateY(-5px);
+  box-shadow:0 12px 28px -8px rgba(95,199,184,0.15);
+}
+
+.project-title{
+  font-family:var(--font-display);
+  font-size:1.2rem;
+  font-weight:600;
+  color:var(--paper);
+  margin-bottom:.6rem;
+  display:flex; align-items:center; gap:.6rem;
+}
+.project-title i{ color:var(--wire); font-size:1rem; }
+
+.project-desc{ color:var(--muted); font-size:.92rem; margin-bottom:1.3rem; flex-grow:1; }
+
+.tags{ display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.3rem; }
+
+.tag{
+  font-size:.78rem;
+  font-weight:500;
+  color:var(--wire);
+  background:var(--wire-dim);
+  border:1px solid rgba(95,199,184,0.25);
+  padding:.25rem .65rem;
+  border-radius:20px;
+}
+
+.project-link{
+  font-size:.88rem;
+  font-weight:600;
+  color:var(--signal);
+  text-decoration:none;
+  display:inline-flex; align-items:center; gap:.4rem;
+}
+.project-link:hover{ text-decoration:underline; }
+
+.references-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:1.4rem;
+}
+
+.reference-card{
+  background:var(--ink-raised);
+  border:1px solid var(--ink-line);
+  border-radius:14px;
+  padding:1.8rem;
+  transition:border-color .2s ease;
+}
+.reference-card:hover{ border-color:var(--signal); }
+
+.reference-header{ display:flex; align-items:center; gap:1rem; margin-bottom:1.1rem; }
+
+.reference-icon{
+  width:44px; height:44px;
+  border-radius:50%;
+  background:var(--signal-dim);
+  border:1px solid rgba(232,166,76,0.3);
+  color:var(--signal);
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+  font-size:1.05rem;
+}
+
+.reference-name{ font-family:var(--font-display); font-weight:600; font-size:1.08rem; color:var(--paper); }
+.reference-title{ color:var(--wire); font-size:.85rem; font-weight:500; }
+
+.reference-details{ list-style:none; display:flex; flex-direction:column; gap:.6rem; font-size:.92rem; color:var(--muted); }
+.reference-details li{ display:flex; align-items:center; gap:.6rem; }
+.reference-details i{ color:var(--muted); width:16px; text-align:center; }
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *{ transition:none !important; }
+}
+
+@media (max-width: 980px){
+  body{ flex-direction:column; }
+  aside.sidebar{ position:relative; width:100%; min-width:0; height:auto; border-right:none; border-bottom:1px solid var(--ink-line); }
+  section{ padding:3.2rem 1.5rem; }
+  .about-grid{ grid-template-columns:1fr; text-align:center; }
+  .profile-img{ max-width:280px; margin:0 auto; height:280px; }
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div>
+    <div class="status-line"><span class="status-dot"></span> Available for Opportunities</div>
+
+    <h1>Nkateko Baloyi</h1>
+    <div class="subtitle">Web Applications Developer &amp; Business Analyst</div>
+
+    <ul class="sidebar-nav">
+      <li><a href="#about"><i class="fa-solid fa-user"></i> About Me</a></li>
+      <li><a href="#education"><i class="fa-solid fa-graduation-cap"></i> Education</a></li>
+      <li><a href="#projects"><i class="fa-solid fa-briefcase"></i> Featured Projects</a></li>
+      <li><a href="#references"><i class="fa-solid fa-address-book"></i> References</a></li>
+    </ul>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="social-row">
+      <a href="https://github.com/BaloyiNC" target="_blank" class="social-btn" title="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/nkateko-baloyi-811322286/" target="_blank" class="social-btn" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="mailto:Baloyi_nkateko@outlook.com" class="social-btn" title="Email"><i class="fa-solid fa-envelope"></i></a>
+    </div>
+  </div>
+</aside>
+
+<main>
+
+  <section id="about">
+    <div class="eyebrow">Introduction</div>
+    <h2 class="title">About Me</h2>
+
+    <div class="about-grid">
+      <div>
+        <img src="C:\Users\Baloy\Downloads\Applications Folder\ME.jpeg" alt="Nkateko Baloyi Profile" class="profile-img">
+      </div>
+      <div class="about-bio">
+        <p>Hello! I'm <strong>Nkateko Baloyi</strong>, a Applications Developer &amp; Business Analyst specialised in creating efficient and user-friendly web solutions.
+         I design and develop responsive applications, conduct thorough business analysis, and ensure seamless integration between technical implementations and business requirements.</p>
+        <p>I enjoy building meaningful relationships and taking ownership of my work because I believe great results come from people who care about what they do. 
+         I'm always keen to developing meaningful solutions that'll impact generations in the sectors beyond IT approach problems. </p> 
+        <p> I've implemented that ideology into practice building IT solutions for organisations including Mabu Agrofarm, JVS Rising Sun Holdings, and Charmdane Mining Firm. I've also volunteered my skills with Uungu Technologies and Mykotulo AI Technologies to keep sharpening what I know and give back along the way.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="eyebrow">Background</div>
+    <h2 class="title">Education &amp; Qualifications</h2>
+
+    <div class="timeline">
+      <div class="timeline-card">
+        <div class="timeline-info">
+          <h3>BSc in Information Technology in Business Systems </h3>
+          <div class="org">Rosebank International (PTA)</div>
+          <p>Focused on Software Development, BI Tools & Processes, Database Systems, Cloud Computing, and Agile Project Management.</p>
+        </div>
+        <span class="timeline-date"><i class="fa-solid fa-calendar-days"></i> 2024 — 2026</span>
+      </div>
+
+      <div class="timeline-card">
+        <div class="timeline-info">
+          <h3>AWS Certified Solutions Architect</h3>
+          <div class="org">Amazon Web Services</div>
+          <p>Technical validation for designing scalable, fault-tolerant, and high-availability systems on AWS cloud platforms.</p>
+        </div>
+        <span class="timeline-date"><i class="fa-solid fa-award"></i> Professional</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="eyebrow">Portfolio</div>
+    <h2 class="title">Featured Projects</h2>
+
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-title"><i class="fa-solid fa-cow"></i> Mabu Agrofarm</div>
+        <p class="project-desc">Created a full social media presence, admin processes to form a structured brand image for Mr. Mabu's agriculture business. We visited the farm locations through the past few months capturing the heart of the business. </p>
+        <div class="tags"><span class="tag">GitHub</span><span class="tag">HTML</span><span class="tag">REST API</span></div>
+        <a href="https://www.mabuagrofarm.com/" class="project-link">View Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title"><i class="fa-solid fa-industry"></i> Charmdane Mining Services</div>
+        <p class="project-desc">Designed and developed this website for a mining services company, creating a strong online presence that reflects its expertise and operations. The project provided valuable insight into the mining industry while strengthening my client collaboration skills.</p>
+        <div class="tags"><span class="tag">Wordpress</span><span class="tag">Google Cloud</span><span class="tag">SSL</span></div>
+        <a href="https://charmdane.co.za/" class="project-link">View Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title"><i class="fa-solid fa-user-gear"></i> Going Pro App</div>
+        <p class="project-desc">A digital job marketplace platform designed to connect youth with employment opportunities, freelance projects, and skills-based work. A secure, and user-friendly platform that promotes economic inclusion and empowers the next generation of South African talent.</p>
+        <div class="tags"><span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">Web UI</span></div>
+        <a href="#" class="project-link">Coming Soon <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title"><i class="fa-solid fa-chart-line"></i> JVS Rising Sun Holdings</div>
+        <p class="project-desc">Developed a modern, responsive corporate website for JVS Rising Sun Holdings to showcase the company's services, projects, and business profile with a professional online presence. Ensured cross-device compatibility, and a secure, user-friendly experience for clients and stakeholders.</p>
+        <div class="tags"><span class="tag">WP Migration</span><span class="tag">SEO</span><span class="tag">CSS Grid</span></div>
+        <a href="https://jvsrisingsunholdings.co.za/" class="project-link">View Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title"><i class="fa-solid fa-screwdriver-wrench"></i> Lahleni Bolts</div>
+        <p class="project-desc">I developed a bold, user-friendly website for Lahleni Bolts that brings their industrial expertise online. The platform showcases their fasteners, tools, and solutions while creating a seamless digital experience for customers in mining, construction, and engineering.</p>
+        <div class="tags"><span class="tag">CMS</span><span class="tag">Google Analytics</span><span class="tag">Elementor</span></div>
+        <a href="https://lahlenibolts.co.za/" class="project-link">View Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-title"><i class="fa-solid fa-house-user"></i> Home Gig App</div>
+        <p class="project-desc">My team and I are currently developing a mobile application that connects homeowners with trusted home service providers. Designed to simplify the process of finding, booking, and managing a wide range of home services.</p>
+        <div class="tags"><span class="tag">Express</span><span class="tag">CI/CD</span><span class="tag">Docker</span></div>
+        <a href="#" class="project-link">Coming Soon <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="references">
+    <div class="eyebrow">Contacts</div>
+    <h2 class="title">Professional References</h2>
+
+    <div class="references-grid">
+
+      <div class="reference-card">
+        <div class="reference-header">
+          <div class="reference-icon"><i class="fa-solid fa-user-check"></i></div>
+          <div>
+            <div class="reference-name">MS. A. Moyo</div>
+            <div class="reference-title">Programme Coordinator</div>
+          </div>
+        </div>
+        <ul class="reference-details">
+          <li><i class="fa-solid fa-building"></i> Rosebank International</li>
+          <li><i class="fa-solid fa-envelope"></i> info@rbi.ac.za</li>
+          <li><i class="fa-solid fa-phone"></i> +27 (0) 87 703 6461</li>
+        </ul>
+      </div>
+
+      <div class="reference-card">
+        <div class="reference-header">
+          <div class="reference-icon"><i class="fa-solid fa-briefcase"></i></div>
+          <div>
+            <div class="reference-name">Mr. L. Nthite</div>
+            <div class="reference-title">CEO/ Founder</div>
+          </div>
+        </div>
+        <ul class="reference-details">
+          <li><i class="fa-solid fa-building"></i> Uungu Technologies</li>
+          <li><i class="fa-solid fa-envelope"></i> info@uungu.co.za</li>
+          <li><i class="fa-solid fa-phone"></i> +27 (0) 83 843 ****</li>
+        </ul>
+      </div>
+
+      <div class="reference-card">
+        <div class="reference-header">
+          <div class="reference-icon"><i class="fa-solid fa-file-contract"></i></div>
+          <div>
+            <div class="reference-name">Formal Contact References</div>
+            <div class="reference-title">Upon Request</div>
+          </div>
+        </div>
+        <ul class="reference-details">
+          <li><i class="fa-solid fa-info-circle"></i> Professional contact details available upon interview request.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  const links = document.querySelectorAll('.sidebar-nav a');
+  const sections = [...links].map(a => document.querySelector(a.getAttribute('href')));
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        const id = '#' + entry.target.id;
+        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+
+  sections.forEach(s => s && obs.observe(s));
+})();
+</script>
+
+</body>
+</html>
