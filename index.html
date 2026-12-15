@@ -446,6 +446,8 @@
     }
     footer a { text-decoration: none; }
     footer a:hover { color: var(--acid); }
+    .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+    .footer-links a { display: inline-flex; align-items: center; gap: .45rem; }
     .reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
     dialog {
@@ -744,7 +746,13 @@
         </div>
       </div>
     </section>
-    <footer><span>© <span id="year"></span> Nkateko Baloyi. Built with intention.</span><a href="https://github.com/BaloyiNC" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a></footer>
+    <footer>
+      <span>© <span id="year"></span> Nkateko Baloyi. Built with intention.</span>
+      <div class="footer-links">
+        <a href="Nkateko Baloyi CV.pdf" download="Nkateko Baloyi CV.pdf"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download CV</a>
+        <a href="https://github.com/BaloyiNC" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+      </div>
+    </footer>
   </main>
 
   <dialog id="command-palette" aria-labelledby="palette-title">
